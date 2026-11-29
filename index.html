@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Atmos - Weather Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <main class="app-container">
+
+        <!-- HEADER -->
+
+        <header class="topbar">
+
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                <span>ATMOS</span>
+            </div>
+
+            <div class="header-label">
+                LIVE WEATHER DASHBOARD
+            </div>
+
+            <div class="live-indicator">
+                <span></span>
+                LIVE DATA
+            </div>
+
+        </header>
+
+
+        <!-- SEARCH SECTION -->
+
+        <section class="search-section">
+
+            <div>
+                <p class="eyebrow">WEATHER INTELLIGENCE</p>
+                <h1>Weather, <span>beautifully</span> explained.</h1>
+                <p class="subtitle">
+                    Discover real-time weather conditions
+                    anywhere in the world.
+                </p>
+            </div>
+
+            <form class="search-box" id="searchForm">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    placeholder="Search city or location..."
+                    autocomplete="off"
+                    required
+                >
+
+                <button type="submit" id="searchBtn">
+                    Search
+                </button>
+
+            </form>
+
+            <button class="location-btn" id="locationBtn">
+                ◎ Use my current location
+            </button>
+
+        </section>
+
+
+        <!-- ERROR / LOADING MESSAGE -->
+
+        <div class="message" id="message" role="status"></div>
+
+
+        <!-- MAIN WEATHER CARD -->
+
+        <section class="weather-hero" id="weatherHero">
+
+            <div class="hero-content">
+
+                <div class="location-info">
+
+                    <div class="location-heading">
+                        <span class="location-pin">⌖</span>
+
+                        <h2 id="cityName">Mumbai</h2>
+
+                    </div>
+
+                    <p id="countryName">India</p>
+
+                    <p class="date-text" id="currentDate"></p>
+
+                </div>
+
+
+                <div class="main-weather">
+
+                    <div class="temperature-block">
+
+                        <h2 id="temperature">--°</h2>
+
+                        <p id="weatherDescription">
+                            Loading weather...
+                        </p>
+
+                        <p class="feels-like">
+                            Feels like
+                            <span id="feelsLike">--°</span>
+                        </p>
+
+                    </div>
+
+                    <div class="weather-art">
+
+                        <img
+                            id="weatherIcon"
+                            src="https://cdn.jsdelivr.net/gh/basmilius/weather-icons@master/production/fill/all/clear-day.svg"
+                            alt="Current weather condition"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-bottom">
+
+                    <div>
+                        <span>↑</span>
+                        H: <strong id="maxTemp">--°</strong>
+                    </div>
+
+                    <div>
+                        <span>↓</span>
+                        L: <strong id="minTemp">--°</strong>
+                    </div>
+
+                    <div class="weather-updated">
+                        Updated <span id="updatedTime">--</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-decoration"></div>
+
+        </section>
+
+
+        <!-- WEATHER HIGHLIGHTS -->
+
+        <section class="highlights-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">TODAY'S CONDITIONS</p>
+                    <h2>Weather Highlights</h2>
+                </div>
+
+                <span class="section-tag">CURRENT DATA</span>
+
+            </div>
+
+
+            <div class="highlights-grid">
+
+                <article class="highlight-card">
+
+                    <div class="highlight-top">
+                        <span>Humidity</span>
+                        <span class="highlight-icon">◉</span>
+                    </div>
+
+                    <h3 id="humidity">--%</h3>
+
+                    <p>Relative humidity</p>
+
+                    <div class="mini-bar">
+                        <div id="humidityBar"></div>
+                    </div>
+
+                </article>
+
+
+                <article class="highlight-card">
+
+                    <div class="highlight-top">
+                        <span>Wind Speed</span>
+                        <span class="highlight-icon">〰</span>
+                    </div>
+
+                    <h3 id="windSpeed">-- <small>km/h</small></h3>
+
+                    <p>Wind movement</p>
+
+                    <div class="detail-note" id="windDirection">
+                        Direction: --
+                    </div>
+
+                </article>
+
+
+                <article class="highlight-card">
+
+                    <div class="highlight-top">
+                        <span>UV Index</span>
+                        <span class="highlight-icon">☀</span>
+                    </div>
+
+                    <h3 id="uvIndex">--</h3>
+
+                    <p id="uvDescription">UV exposure</p>
+
+                    <div class="mini-bar">
+                        <div id="uvBar"></div>
+                    </div>
+
+                </article>
+
+
+                <article class="highlight-card">
+
+                    <div class="highlight-top">
+                        <span>Visibility</span>
+                        <span class="highlight-icon">◎</span>
+                    </div>
+
+                    <h3 id="visibility">-- <small>km</small></h3>
+
+                    <p>Visual range</p>
+
+                    <div class="detail-note">
+                        Atmospheric clarity
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- HOURLY FORECAST -->
+
+        <section class="forecast-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">NEXT HOURS</p>
+                    <h2>Hourly Forecast</h2>
+                </div>
+
+                <span class="section-tag">24 HOURS</span>
+
+            </div>
+
+            <div class="hourly-container" id="hourlyForecast">
+
+                <p class="empty-text">Loading hourly forecast...</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- 5 DAY FORECAST -->
+
+        <section class="forecast-section">
+
+            <div class="section-heading">
+
+                <div>
+                    <p class="eyebrow">PLAN AHEAD</p>
+                    <h2>5-Day Forecast</h2>
+                </div>
+
+                <span class="section-tag">UPCOMING DAYS</span>
+
+            </div>
+
+            <div class="daily-container" id="dailyForecast">
+
+                <p class="empty-text">Loading daily forecast...</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="footer">
+
+            <div class="brand">
+                <span class="brand-icon">✦</span>
+                ATMOS
+            </div>
+
+            <p>Weather insights for a better day.</p>
+
+            <span>Powered by Open-Meteo API</span>
+
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
